@@ -1,0 +1,27 @@
+name: Package Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-upm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate package.json, asmdefs, and golden vectors
+        run: |
+          python3 -c '
+          import json
+          from pathlib import Path
+          pkg = json.loads(Path("package.json").read_text())
+          assert pkg["name"] == "com.stackbagg.downrange"
+          assert pkg["license"] == "MIT"
+          for asm in Path(".").rglob("*.asmdef"):
+              json.loads(asm.read_text())
+          gv = json.loads(Path("Tests/Editor/golden-trajectories.json").read_text())
+          assert len(gv["vectors"]) == 39
+          print("UPM manifest, asmdefs, and 39 golden vectors validated.")
+          '
