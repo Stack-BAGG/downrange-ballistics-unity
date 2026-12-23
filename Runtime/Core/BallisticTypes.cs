@@ -117,6 +117,7 @@ namespace StackBAGG.Downrange
         public double PowderChargeGr;
         public double GasVelocityMps;
         public int PelletCount;
+        [Tooltip("1-axis angular standard deviation (sigma) in MOA; expected 5-shot Extreme Spread ~ 3.06 * hypot(BaseDispersionMoa, AmmoDispersionMoa).")]
         public double AmmoDispersionMoa;
         public double BasePatternMoa;
     }
@@ -128,6 +129,7 @@ namespace StackBAGG.Downrange
         public double TwistRateIn;
         public double MassKg;
         public double SightHeightIn;
+        [Tooltip("1-axis angular standard deviation (sigma) in MOA; combined in quadrature with AmmoDispersionMoa.")]
         public double BaseDispersionMoa;
     }
 
@@ -220,6 +222,8 @@ namespace StackBAGG.Downrange
         public double RicochetMaxGrazingDeg;
         public double RicochetSpeedRetention;
         public double ExitScatterDeg;
+        [Tooltip("Optional Poncelet velocity-squared drag term (J / (cm^2 * (m/s)^2), per 5 cm reference thickness). Default 0 uses static hardness only.")]
+        public double DragJPerCm2Mps2;
 
         public static SurfaceSpec Drywall => new SurfaceSpec
         {
@@ -227,16 +231,18 @@ namespace StackBAGG.Downrange
             ThicknessCm = 1.27,
             RicochetMaxGrazingDeg = 0.0,
             RicochetSpeedRetention = 0.0,
-            ExitScatterDeg = 1.5
+            ExitScatterDeg = 1.5,
+            DragJPerCm2Mps2 = 0.0
         };
 
         public static SurfaceSpec PineWood => new SurfaceSpec
         {
-            HardnessJPerCm2 = 160.0,
+            HardnessJPerCm2 = 85.0,
             ThicknessCm = 5.0,
             RicochetMaxGrazingDeg = 5.0,
             RicochetSpeedRetention = 0.35,
-            ExitScatterDeg = 3.0
+            ExitScatterDeg = 3.0,
+            DragJPerCm2Mps2 = 0.0019
         };
 
         public static SurfaceSpec Ar500Steel => new SurfaceSpec

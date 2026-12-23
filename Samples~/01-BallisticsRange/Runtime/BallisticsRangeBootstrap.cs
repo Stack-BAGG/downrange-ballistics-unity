@@ -41,24 +41,24 @@ namespace StackBAGG.Downrange.Samples
         private void SetupCatalog()
         {
             AddPreset("9mm 115 gr FMJ (4 in pistol)",
-                new FirearmSpec { BarrelLengthIn = 4.02, MassKg = 0.67, SightHeightIn = 0.65, BaseDispersionMoa = 2.1 },
-                new AmmoSpec { DragModel = DragModel.G1, BcImperial = 0.12, BulletWeightGr = 115, BulletDiameterIn = 0.355, MuzzleVelocityFps = 1180, MvSdFps = 18, TestBarrelIn = 4.0, VelocityPerInchFps = 35, PowderChargeGr = 4.5, GasVelocityMps = 1220, PelletCount = 1, AmmoDispersionMoa = 1.6 });
+                new FirearmSpec { BarrelLengthIn = 4.02, MassKg = 0.67, SightHeightIn = 0.65, BaseDispersionMoa = 0.95 },
+                new AmmoSpec { DragModel = DragModel.G1, BcImperial = 0.12, BulletWeightGr = 115, BulletDiameterIn = 0.355, MuzzleVelocityFps = 1180, MvSdFps = 18, TestBarrelIn = 4.0, VelocityPerInchFps = 35, PowderChargeGr = 4.5, GasVelocityMps = 1220, PelletCount = 1, AmmoDispersionMoa = 0.70 });
 
             AddPreset(".223 Rem 55 gr FMJ (16 in carbine)",
-                new FirearmSpec { BarrelLengthIn = 16.0, MassKg = 3.1, SightHeightIn = 2.6, BaseDispersionMoa = 1.4 },
-                new AmmoSpec { DragModel = DragModel.G1, BcImperial = 0.269, BulletWeightGr = 55, BulletDiameterIn = 0.224, MuzzleVelocityFps = 3240, MvSdFps = 26, TestBarrelIn = 24.0, VelocityPerInchFps = 35, PowderChargeGr = 25.0, GasVelocityMps = 1430, PelletCount = 1, AmmoDispersionMoa = 1.2 });
+                new FirearmSpec { BarrelLengthIn = 16.0, MassKg = 3.1, SightHeightIn = 2.6, BaseDispersionMoa = 0.48 },
+                new AmmoSpec { DragModel = DragModel.G1, BcImperial = 0.269, BulletWeightGr = 55, BulletDiameterIn = 0.224, MuzzleVelocityFps = 3240, MvSdFps = 26, TestBarrelIn = 24.0, VelocityPerInchFps = 35, PowderChargeGr = 25.0, GasVelocityMps = 1430, PelletCount = 1, AmmoDispersionMoa = 0.42 });
 
             AddPreset(".308 Win 150 gr FMJ (22 in bolt)",
-                new FirearmSpec { BarrelLengthIn = 22.0, MassKg = 2.86, SightHeightIn = 1.75, BaseDispersionMoa = 0.9 },
-                new AmmoSpec { DragModel = DragModel.G1, BcImperial = 0.408, BulletWeightGr = 150, BulletDiameterIn = 0.308, MuzzleVelocityFps = 2820, MvSdFps = 22, TestBarrelIn = 24.0, VelocityPerInchFps = 28, PowderChargeGr = 44.0, GasVelocityMps = 1430, PelletCount = 1, AmmoDispersionMoa = 1.0 });
+                new FirearmSpec { BarrelLengthIn = 22.0, MassKg = 2.86, SightHeightIn = 1.75, BaseDispersionMoa = 0.32 },
+                new AmmoSpec { DragModel = DragModel.G1, BcImperial = 0.408, BulletWeightGr = 150, BulletDiameterIn = 0.308, MuzzleVelocityFps = 2820, MvSdFps = 22, TestBarrelIn = 24.0, VelocityPerInchFps = 28, PowderChargeGr = 44.0, GasVelocityMps = 1430, PelletCount = 1, AmmoDispersionMoa = 0.36 });
 
             AddPreset("6.5 Creedmoor 140 gr Match (22 in bolt)",
-                new FirearmSpec { BarrelLengthIn = 22.0, MassKg = 3.4, SightHeightIn = 1.8, BaseDispersionMoa = 0.65 },
-                new AmmoSpec { DragModel = DragModel.G1, BcImperial = 0.578, BulletWeightGr = 140, BulletDiameterIn = 0.264, MuzzleVelocityFps = 2675, MvSdFps = 12, TestBarrelIn = 24.0, VelocityPerInchFps = 25, PowderChargeGr = 41.5, GasVelocityMps = 1430, PelletCount = 1, AmmoDispersionMoa = 0.45 });
+                new FirearmSpec { BarrelLengthIn = 22.0, MassKg = 3.4, SightHeightIn = 1.8, BaseDispersionMoa = 0.22 },
+                new AmmoSpec { DragModel = DragModel.G1, BcImperial = 0.578, BulletWeightGr = 140, BulletDiameterIn = 0.264, MuzzleVelocityFps = 2675, MvSdFps = 12, TestBarrelIn = 24.0, VelocityPerInchFps = 25, PowderChargeGr = 41.5, GasVelocityMps = 1430, PelletCount = 1, AmmoDispersionMoa = 0.16 });
 
             AddPreset("12 ga 00 Buckshot (8 pellets, 20 in)",
-                new FirearmSpec { BarrelLengthIn = 20.0, MassKg = 3.29, SightHeightIn = 0.75, BaseDispersionMoa = 2.5 },
-                new AmmoSpec { DragModel = DragModel.GS, BcImperial = 0.0717401286, BulletWeightGr = 54.7, BulletDiameterIn = 0.33, MuzzleVelocityFps = 1325, MvSdFps = 25, TestBarrelIn = 28.0, VelocityPerInchFps = 10, PowderChargeGr = 28.0, GasVelocityMps = 1220, PelletCount = 8, AmmoDispersionMoa = 2.0, BasePatternMoa = 30.0 });
+                new FirearmSpec { BarrelLengthIn = 20.0, MassKg = 3.29, SightHeightIn = 0.75, BaseDispersionMoa = 0.90 },
+                new AmmoSpec { DragModel = DragModel.GS, BcImperial = 0.0717401286, BulletWeightGr = 54.7, BulletDiameterIn = 0.33, MuzzleVelocityFps = 1325, MvSdFps = 25, TestBarrelIn = 28.0, VelocityPerInchFps = 10, PowderChargeGr = 28.0, GasVelocityMps = 1220, PelletCount = 8, AmmoDispersionMoa = 0.75, BasePatternMoa = 30.0 });
         }
 
         private void AddPreset(string label, FirearmSpec fw, AmmoSpec am)

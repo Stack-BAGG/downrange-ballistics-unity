@@ -36,7 +36,7 @@ namespace StackBAGG.Downrange
         {
             FirearmSpec fw = Firearm != null
                 ? Firearm.Spec
-                : new FirearmSpec { BarrelLengthIn = 4.0, MassKg = 0.7, SightHeightIn = 0.65, BaseDispersionMoa = 2.0 };
+                : new FirearmSpec { BarrelLengthIn = 4.0, MassKg = 0.7, SightHeightIn = 0.65, BaseDispersionMoa = 0.85 };
             AmmoSpec am = Ammo != null
                 ? Ammo.Spec
                 : (Firearm != null && Firearm.DefaultAmmo != null

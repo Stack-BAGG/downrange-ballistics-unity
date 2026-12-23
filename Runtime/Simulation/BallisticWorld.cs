@@ -40,6 +40,7 @@ namespace StackBAGG.Downrange
         public event Action<ProjectileImpactEvent> OnProjectileImpact;
         public event Action<int, Vector3, ProjectileState> OnTransonicCrossing;
         public event Action<int, Vector3, Vector3> OnProjectileSegment;
+        public event Action<int, ProjectileState> OnProjectileExpired;
 
         private struct Slot
         {
@@ -186,7 +187,10 @@ namespace StackBAGG.Downrange
 
             if (!slot.State.Active || slot.State.TimeS >= MaxFlightTimeSeconds || slot.State.Position.Y < -500.0)
             {
+                int expiredId = slot.Id;
+                ProjectileState expiredState = slot.State;
                 Retire(ref slot);
+                OnProjectileExpired?.Invoke(expiredId, expiredState);
             }
         }
 
