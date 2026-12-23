@@ -75,7 +75,7 @@ namespace StackBAGG.Downrange.Tests
                 TwistRateIn = 7.0,
                 MassKg = 3.1,
                 SightHeightIn = 2.6,
-                BaseDispersionMoa = 1.4
+                BaseDispersionMoa = 0.48
             };
             AmmoSpec rem223 = new AmmoSpec
             {
@@ -90,11 +90,12 @@ namespace StackBAGG.Downrange.Tests
                 PowderChargeGr = 25.0,
                 GasVelocityMps = 1430.0,
                 PelletCount = 1,
-                AmmoDispersionMoa = 1.2
+                AmmoDispersionMoa = 0.42
             };
 
             EffectiveShot baseShot = BallisticMath.ResolveShot(in carbine, in rem223);
             AssertRelNear(baseShot.MuzzleVelocityMps / BallisticMath.MetersPerFoot, 2960.0, 0.001, "16in barrel scaling");
+            AssertRelNear(baseShot.HorizontalSigmaMoa, Math.Sqrt(0.48 * 0.48 + 0.42 * 0.42), 1e-6, "1-axis sigma quadrature");
             Assert.AreEqual(Provenance.Nominal, baseShot.Provenance);
             Assert.Greater(baseShot.Recoil.ImpulseNs, 3.5);
 
@@ -167,6 +168,38 @@ namespace StackBAGG.Downrange.Tests
             ImpactResult ricochet = BallisticMath.EvaluateImpact(in st, in s9, new BallisticVec3(0, 0.9961947, -0.0871557), SurfaceSpec.Ar500Steel, 99UL);
             Assert.AreEqual(ImpactOutcome.Ricocheted, ricochet.Outcome);
             Assert.Greater(ricochet.OutVelocity.Y, 0.0);
+
+            // Poncelet 4" Pine Wood (10 cm, H=85, kv=0.0019): stops .22 LR @ 25yd, lets 9mm pierce, strips >50% energy from .223 Rem
+            SurfaceSpec pine4In = new SurfaceSpec
+            {
+                HardnessJPerCm2 = 85.0,
+                ThicknessCm = 10.0,
+                RicochetMaxGrazingDeg = 0.0,
+                RicochetSpeedRetention = 0.0,
+                ExitScatterDeg = 2.6,
+                DragJPerCm2Mps2 = 0.0019
+            };
+            EffectiveShot s22Lr = new EffectiveShot
+            {
+                BulletMassKg = 40.0 * BallisticMath.KgPerGrain,
+                BulletDiameterM = 0.223 * BallisticMath.MetersPerInch,
+                MuzzleVelocityMps = 1140.0 * BallisticMath.MetersPerFoot,
+                PelletCount = 1
+            };
+            ProjectileState st22 = BallisticMath.InitProjectile(in s22Lr, new BallisticVec3(0, 1.5, 0), new BallisticVec3(0, 0, 1), in env);
+            Assert.AreEqual(ImpactOutcome.Stopped, BallisticMath.EvaluateImpact(in st22, in s22Lr, new BallisticVec3(0, 0, -1), in pine4In, 99UL).Outcome);
+
+            EffectiveShot s223 = new EffectiveShot
+            {
+                BulletMassKg = 55.0 * BallisticMath.KgPerGrain,
+                BulletDiameterM = 0.224 * BallisticMath.MetersPerInch,
+                MuzzleVelocityMps = 2630.0 * BallisticMath.MetersPerFoot,
+                PelletCount = 1
+            };
+            ProjectileState st223 = BallisticMath.InitProjectile(in s223, new BallisticVec3(0, 1.5, 0), new BallisticVec3(0, 0, 1), in env);
+            ImpactResult hitPine223 = BallisticMath.EvaluateImpact(in st223, in s223, new BallisticVec3(0, 0, -1), in pine4In, 99UL);
+            Assert.AreEqual(ImpactOutcome.Penetrated, hitPine223.Outcome);
+            Assert.Less(hitPine223.RemainingEnergyJ, hitPine223.ImpactEnergyJ * 0.50);
         }
 
         private static void AssertRelNear(double actual, double expected, double relTol, string label)

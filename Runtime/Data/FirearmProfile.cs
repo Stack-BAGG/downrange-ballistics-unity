@@ -21,7 +21,7 @@ namespace StackBAGG.Downrange
             TwistRateIn = 9.84,
             MassKg = 0.67,
             SightHeightIn = 0.65,
-            BaseDispersionMoa = 2.1
+            BaseDispersionMoa = 0.95
         };
     }
 }

@@ -1,6 +1,6 @@
 {
   "name": "com.stackbagg.downrange",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Down Range Ballistics",
   "description": "Open-source 3D ballistics simulation for Unity: RK4 G1/G7/GS drag, ICAO atmosphere, 3D wind, barrel-length scaling, stackable physical modifications, Gaussian dispersion, free recoil, and swept raycast collision.",
   "unity": "2022.3",

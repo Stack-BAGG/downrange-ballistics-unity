@@ -23,7 +23,7 @@ namespace StackBAGG.Downrange
             PowderChargeGr = 4.5,
             GasVelocityMps = 1220.0,
             PelletCount = 1,
-            AmmoDispersionMoa = 1.6,
+            AmmoDispersionMoa = 0.70,
             BasePatternMoa = 0.0
         };
     }

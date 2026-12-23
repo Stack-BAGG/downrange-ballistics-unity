@@ -335,7 +335,8 @@ namespace StackBAGG.Downrange
             double radiusCm = (shot.BulletDiameterM * 100.0) * 0.5;
             double areaCm2 = Math.Max(0.05, Math.PI * radiusCm * radiusCm);
             double effThicknessCm = surface.ThicknessCm / Math.Max(0.25, cosIncidence);
-            double requiredJ = surface.HardnessJPerCm2 * areaCm2 * (effThicknessCm / 5.0);
+            double dragTerm = Math.Max(0.0, surface.DragJPerCm2Mps2) * speed * speed;
+            double requiredJ = (surface.HardnessJPerCm2 + dragTerm) * areaCm2 * (effThicknessCm / 5.0);
 
             if (impactEnergy > requiredJ)
             {
