@@ -22,14 +22,14 @@ Because it ships with **zero precompiled native binaries**, it builds cleanly ou
 
 - **3D RK4 Point-Mass Ballistics (`BallisticMath`):** Exact `G1`, `G7`, and `GS` (smooth sphere) Mach-indexed drag curves, ICAO elevation/temperature/pressure atmosphere, and 3D wind drift.
 - **Composable Profiles (`ScriptableObject`):** Stack `FirearmProfile` + `ModificationProfile[]` (barrel swaps, suppressors, muzzle brakes, optics, shotgun chokes) + `AmmoProfile` + optional measured range overrides.
-- **Mechanical Dispersion & Velocity SD:** Deterministic seeded 2D Gaussian dispersion ($\sigma_x, \sigma_y$ in MOA), chronograph velocity SD sampling, and multi-pellet shotgun cone spread.
+- **Mechanical Dispersion & Velocity SD:** Deterministic seeded 2D Gaussian dispersion (`σ_x, σ_y` in MOA), chronograph velocity SD sampling, and multi-pellet shotgun cone spread.
 - **Free Recoil Impulse & Energy:** Exposes physically grounded recoil impulse (`N·s`), velocity (`m/s`), and energy (`J`) on every shot for camera kick and procedural weapon animation.
 - **Zero-GC Pooled Simulation (`BallisticWorld`):** Swept `Physics.Raycast` segments prevent fast rifle rounds from tunneling through thin walls, with `OnProjectileImpact` and `OnTransonicCrossing` events plus simplified `BallisticSurface` penetration & ricochet.
 - **Editor Tooling:**
   - *Tools → StackBAGG Down Range → Import Core JSON Catalog* converts `downrange-ballistics-core/data/*.json` into Unity `ScriptableObject` assets in one click.
   - Scene-view trajectory gizmo (`FirearmEmitterGizmo`) draws predicted 3D bullet arcs right from the muzzle.
 - **WebGL-Ready Demo Sample (`Samples~/01-BallisticsRange`):** Import from Package Manager and drop `BallisticsRangeBootstrap` into an empty scene to launch a 25–500 yd ballistics range with trails, slow-motion bullet time, and live telemetry.
-- **Complete Unity Developer & Parameter Guide:** See [`docs/unity-developer-guide.md`](docs/unity-developer-guide.md) for every Inspector/struct parameter, 1-axis $\sigma$ MOA dispersion notes, `BallisticWorld` events, Poncelet `BallisticSurface` tuning, and WebGL/mobile best practices.
+- **Complete Unity Developer & Parameter Guide:** See [`docs/unity-developer-guide.md`](docs/unity-developer-guide.md) for every Inspector/struct parameter, 1-axis σ MOA dispersion notes, `BallisticWorld` events, Poncelet `BallisticSurface` tuning, and WebGL/mobile best practices.
 
 ## Running EditMode Tests
 

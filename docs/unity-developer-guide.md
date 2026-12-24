@@ -10,16 +10,16 @@
 
 Every shot in Unity flows through four zero-allocation runtime layers (`namespace StackBAGG.Downrange`):
 
-1. **`ScriptableObject` Profiles (`FirearmProfile`, `AmmoProfile`, `ModificationProfile`, `BallisticEnvironmentAsset`):**
+1. **ScriptableObject Profiles** (`FirearmProfile`, `AmmoProfile`, `ModificationProfile`, `BallisticEnvironmentAsset`):
    - Inspector-editable assets holding plain C# value structs (`FirearmSpec`, `AmmoSpec`, `ModSpec`, `EnvironmentSpec`).
    - One-click import from JSON: **Tools → StackBAGG Down Range → Import Core JSON Catalog**.
-2. **`FirearmEmitter` (`MonoBehaviour`):**
+2. **FirearmEmitter** (`MonoBehaviour`):
    - Combines `FirearmProfile` + `ModificationProfile[]` + `AmmoProfile` (+ optional `MeasuredOverride`) via `ResolveCurrentShot()` into an `EffectiveShot`.
    - `Fire(bool applyDispersion = true)` samples muzzle velocity SD & 2D Gaussian bore dispersion, spawns `1..N` projectiles/pellets into `BallisticWorld`, and returns a `ShotFiredEvent` containing physical free-recoil impulse (`N·s`), velocity (`m/s`), and energy (`J`).
-3. **`BallisticWorld` (`MonoBehaviour`):**
+3. **BallisticWorld** (`MonoBehaviour`):
    - Preallocated struct pool (`MaxActiveProjectiles`, default `512`) stepping active projectiles in `FixedUpdate` via sub-stepped 4th-order Runge-Kutta (`SubStepsPerFixedUpdate`, default `2`).
    - Performs swept `Physics.Raycast` collision checks between RK4 sub-steps so `3,200+ fps` rifle rounds never tunnel through thin walls.
-4. **`BallisticSurface` (`MonoBehaviour`):**
+4. **BallisticSurface** (`MonoBehaviour`):
    - Attach to any Unity `Collider` (`BoxCollider`, `MeshCollider`, etc.) to configure material perforation & ricochet (`SurfacePreset` or custom `SurfaceSpec` with Poncelet velocity-squared drag `DragJPerCm2Mps2`).
 
 ---
@@ -34,27 +34,27 @@ Every shot in Unity flows through four zero-allocation runtime layers (`namespac
 | `TwistRateIn` | in/turn | `0` or `7–18.75` | Rifling twist (`0` for smoothbore shotguns). |
 | `MassKg` | kg | `0.65–4.5` | Unloaded host firearm mass for free-recoil calculation. |
 | `SightHeightIn` | inches | `0.55–2.9` | Mechanical height-over-bore offset. |
-| `BaseDispersionMoa` | **1-axis $\sigma$ MOA** | `0.22–0.95` | Platform 1-axis angular standard deviation ($\sigma$); combines in quadrature with `AmmoDispersionMoa`. |
+| `BaseDispersionMoa` | **1-axis σ MOA** | `0.22–0.95` | Platform 1-axis angular standard deviation (σ); combines in quadrature with `AmmoDispersionMoa`. |
 
 ### 2.2 `AmmoSpec` (`AmmoProfile.Spec`)
 
 | Field | Unit | Typical | Role |
 | :--- | :--- | :--- | :--- |
 | `DragModel` | `G1`, `G7`, `GS` | `G1` | `G1` (flat-base/FMJ), `G7` (boat-tail match), `GS` (smooth sphere pellets). |
-| `BcImperial` | $\text{lb/in}^2$ | `0.02–0.75` | Ballistic coefficient relative to `DragModel`. |
+| `BcImperial` | lb/in² | `0.02–0.75` | Ballistic coefficient relative to `DragModel`. |
 | `BulletWeightGr` | grains | `1.25–437.5` | Single-projectile or single-pellet mass. |
 | `BulletDiameterIn` | inches | `0.095–0.729` | Caliber diameter (sets frontal area for barrier impacts). |
 | `MuzzleVelocityFps` | ft/s | `850–3250` | Reference muzzle velocity from `TestBarrelIn`. |
-| `MvSdFps` | ft/s | `10–28` | Shot-to-shot muzzle velocity standard deviation ($\sigma_v$). |
+| `MvSdFps` | ft/s | `10–28` | Shot-to-shot muzzle velocity standard deviation (`σ_v`). |
 | `TestBarrelIn` | inches | `4.0–30.0` | Reference barrel length for `MuzzleVelocityFps`. |
 | `VelocityPerInchFps` | fps / in | `8–55` | Linear barrel-length velocity slope. |
 | `PowderChargeGr` | grains | `1.5–45` | Propellant charge mass for gas-jet recoil impulse. |
 | `GasVelocityMps` | m/s | `1220–1430` | Propellant gas exit speed (`1220` pistol/shotgun, `1430` rifle). |
 | `PelletCount` | count | `1`, `8`, `350` | Projectiles spawned per shot (`1` for bullets/slugs). |
-| `AmmoDispersionMoa` | **1-axis $\sigma$ MOA** | `0.16–1.05` | Cartridge 1-axis angular standard deviation ($\sigma$). |
+| `AmmoDispersionMoa` | **1-axis σ MOA** | `0.16–1.05` | Cartridge 1-axis angular standard deviation (σ). |
 | `BasePatternMoa` | MOA | `0` or `30–42` | Multi-pellet shotgun ~95% pattern cone diameter. |
 
-> **Important Unit Note (`1-Axis σ MOA`):** `BaseDispersionMoa` and `AmmoDispersionMoa` are **1-axis standard deviations ($\sigma$)**, not 5-shot Extreme Spreads. An isotropic 2D Gaussian group with $\sigma_{\text{eff}} = \sqrt{\sigma_{\text{gun}}^2 + \sigma_{\text{ammo}}^2}$ produces an expected **5-shot Extreme Spread of $\approx 3.06\,\sigma_{\text{eff}}$** (and Mean Radius $\approx 1.253\,\sigma_{\text{eff}}$). Divide a typical 5-shot group MOA by `~3.06` to estimate $\sigma_{\text{eff}}$.
+> **Important Unit Note (1-Axis σ MOA):** `BaseDispersionMoa` and `AmmoDispersionMoa` are **1-axis standard deviations (σ)**, not 5-shot Extreme Spreads. An isotropic 2D Gaussian group with `σ_eff = √(σ_gun² + σ_ammo²)` produces an expected **5-shot Extreme Spread of ≈ 3.06 × σ_eff** (and Mean Radius `≈ 1.253 × σ_eff`). Divide a typical 5-shot group MOA by `~3.06` to estimate `σ_eff`.
 
 ### 2.3 `ModSpec` (`ModificationProfile.Spec`)
 
@@ -62,7 +62,7 @@ Every shot in Unity flows through four zero-allocation runtime layers (`namespac
 - **`OverrideBarrelLengthIn` / `OverrideSightHeightIn` / `OverrideTwistRateIn`**: Positive values override host firearm specs.
 - **`MuzzleVelocityDeltaFps`**: Additive muzzle velocity shift (e.g., `+20 fps` suppressor freebore boost).
 - **`GasRecoilMultiplier`**: Multiplies propellant gas recoil (`~0.55–0.65` muzzle brake, `~0.72` suppressor; default `1.0`).
-- **`DispersionMultiplier` / `PatternSpreadMultiplier`**: Scales rifle $\sigma_{\text{eff}}$ or shotgun choke pattern (`0.58` for Full Choke; default `1.0`).
+- **`DispersionMultiplier` / `PatternSpreadMultiplier`**: Scales rifle `σ_eff` or shotgun choke pattern (`0.58` for Full Choke; default `1.0`).
 - **`AudioTag`**: Resolves `Standard`, `Braked`, or `Suppressed` on `EffectiveShot.AudioTag`.
 
 ### 2.4 `EnvironmentSpec` (`BallisticWorld.RuntimeEnvironment` / `BallisticEnvironmentAsset`)
@@ -74,8 +74,8 @@ Every shot in Unity flows through four zero-allocation runtime layers (`namespac
 
 ### 2.5 `SurfaceSpec` (`BallisticSurface.CustomSpec`)
 
-- **`HardnessJPerCm2`** ($H$) & **`DragJPerCm2Mps2`** ($k_v$): Poncelet perforation energy $E_{\text{req}} = (H + k_v v^2) A_{\text{bullet}} (t_{\text{eff}} / 5\text{ cm})$. For velocity-sensitive softwood (4" pine), `{ HardnessJPerCm2 = 85.0, ThicknessCm = 10.0, DragJPerCm2Mps2 = 0.0019 }` stops `.22 LR` while stripping ~58% energy from `.223 Rem`.
-- **`ThicknessCm`**: Slab thickness in cm (scaled automatically by $1/\sin\theta_g$ on oblique hits; keep thin `4 cm` Unity `BoxCollider` geometry if needed while setting `ThicknessCm = 10.0` in `SurfaceSpec` so `BallisticWorld`'s `6 cm` penetration exit nudge clears the collider cleanly in a single impact).
+- **`HardnessJPerCm2`** (`H`) & **`DragJPerCm2Mps2`** (`k_v`): Poncelet perforation energy `E_req = (H + k_v × v²) × A_bullet × (t_eff / 5 cm)`. For velocity-sensitive softwood (4" pine), `{ HardnessJPerCm2 = 85.0, ThicknessCm = 10.0, DragJPerCm2Mps2 = 0.0019 }` stops `.22 LR` while stripping ~58% energy from `.223 Rem`.
+- **`ThicknessCm`**: Slab thickness in cm (scaled automatically by `1 / sin(θ_g)` on oblique hits; keep thin `4 cm` Unity `BoxCollider` geometry if needed while setting `ThicknessCm = 10.0` in `SurfaceSpec` so `BallisticWorld`'s `6 cm` penetration exit nudge clears the collider cleanly in a single impact).
 - **`RicochetMaxGrazingDeg`** & **`RicochetSpeedRetention`**: Shallow-angle ricochet threshold on rigid surfaces (`HardnessJPerCm2 >= 800`).
 - **`ExitScatterDeg`**: Post-perforation Gaussian angular deflection (`1°–3°`).
 
