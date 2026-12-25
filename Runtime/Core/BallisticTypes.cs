@@ -222,7 +222,7 @@ namespace StackBAGG.Downrange
         public double RicochetMaxGrazingDeg;
         public double RicochetSpeedRetention;
         public double ExitScatterDeg;
-        [Tooltip("Optional Poncelet velocity-squared drag term (J / (cm^2 * (m/s)^2), per 5 cm reference thickness). Default 0 uses static hardness only.")]
+        [Tooltip("Optional Poncelet-inspired velocity-squared drag term (J / (cm^2 * (m/s)^2), per 5 cm reference thickness). Default 0 uses static hardness only.")]
         public double DragJPerCm2Mps2;
 
         public static SurfaceSpec Drywall => new SurfaceSpec

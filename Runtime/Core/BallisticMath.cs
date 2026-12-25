@@ -102,14 +102,34 @@ namespace StackBAGG.Downrange
             double vSigmaMoa = baseSigma * dispMult;
             Provenance prov = Provenance.Nominal;
 
-            if (measured.HasValue && measured.Value.Enabled && measured.Value.MeanMvFps > 0.0)
+            if (measured.HasValue && measured.Value.Enabled)
             {
                 MeasuredOverride mo = measured.Value;
-                effMvFps = mo.MeanMvFps;
-                effSdFps = Math.Max(0.0, mo.MvSdFps);
-                hSigmaMoa = Math.Max(0.0, mo.HorizontalSigmaMoa);
-                vSigmaMoa = Math.Max(0.0, mo.VerticalSigmaMoa);
-                prov = Provenance.Measured;
+                bool applied = false;
+                if (mo.MeanMvFps > 0.0)
+                {
+                    effMvFps = mo.MeanMvFps;
+                    applied = true;
+                }
+                if (mo.MvSdFps > 0.0)
+                {
+                    effSdFps = mo.MvSdFps;
+                    applied = true;
+                }
+                if (mo.HorizontalSigmaMoa > 0.0)
+                {
+                    hSigmaMoa = mo.HorizontalSigmaMoa;
+                    applied = true;
+                }
+                if (mo.VerticalSigmaMoa > 0.0)
+                {
+                    vSigmaMoa = mo.VerticalSigmaMoa;
+                    applied = true;
+                }
+                if (applied)
+                {
+                    prov = Provenance.Measured;
+                }
             }
 
             int pellets = Math.Max(1, ammo.PelletCount);
